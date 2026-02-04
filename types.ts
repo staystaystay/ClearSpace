@@ -1,37 +1,26 @@
 
 export enum AppState {
-  HOME = 'HOME',
+  IDLE = 'IDLE',
   SCANNING = 'SCANNING',
   REPORT = 'REPORT',
   CLEANING = 'CLEANING',
-  SUCCESS = 'SUCCESS'
+  RE_SCANNING = 'RE_SCANNING',
+  FINISHED = 'FINISHED'
 }
 
-export type TabType = 'dashboard' | 'history' | 'settings';
-
-export interface StorageCategory {
+export interface DataCategory {
   id: string;
   label: string;
-  sizeGB: number;
+  sizeGb: number;
   explanation: string;
-  consequence: string;
-  isSafe: boolean;
-  isSelected: boolean;
-  status: 'Safe to remove' | 'Optional';
-  files: string[];
+  impact: string;
+  safety: 'safe' | 'optional' | 'risky';
+  selected: boolean;
+  aiInsight?: string;
 }
 
-export interface StorageStats {
-  totalGB: number;
-  usedGB: number;
-  freeGB: number;
-  reclaimableGB: number;
-  categories: StorageCategory[];
-}
-
-export interface HistoryEntry {
-  id: string;
-  date: string;
-  amountGB: number;
-  categories: string[];
+export interface StorageStatus {
+  totalGb: number;
+  usedGb: number;
+  reclaimableGb: number;
 }
